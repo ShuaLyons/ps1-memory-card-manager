@@ -17,3 +17,9 @@
 # System clutter
 .DS_Store
 Thumbs.db
+
+# Automated tests
+node_modules/
+test-results/
+playwright-report/
+package-lock.json

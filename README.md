@@ -1,5 +1,7 @@
 # PS1 Memory Card Manager
 
+[![Tests](https://github.com/ShuaLyons/ps1-memory-card-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/ShuaLyons/ps1-memory-card-manager/actions/workflows/tests.yml)
+
 A free, open-source memory card manager for the **PlayStation (PS1)** that runs entirely in your web browser. Open two memory card files side by side, copy saves between them, bring back deleted saves, and move single saves in and out, on a screen styled after the PS1's own memory card manager.
 
 **Use it here:** https://shualyons.github.io/ps1-memory-card-manager/
@@ -105,6 +107,20 @@ A PS1 memory card is 128 KB: 16 blocks of 8 KB. Block 0 is the directory, and bl
 | Save header | The first 512 bytes of a save's first block: `SC` marker, icon display flag (one, two or three frames), Shift-JIS title (`+0x04`), 16-colour palette (`+0x60`) and up to three 16x16 icon frames (`+0x80`) |
 
 A save's name tells you its game and region: `BA` North America, `BE` Europe and `BI` Japan, followed by the game code (`SLUS-01066`) and an ID the game picks. Icons with two frames change every 16 frames of the PS1's 50 Hz clock, and icons with three every 11. DexDrive `.gme` files keep a copy of the directory's state and link bytes in their header, plus a comment per block; the manager keeps those in step when it saves.
+
+## Automated tests
+
+Automated end-to-end tests in the `tests` folder open the page in a real browser (desktop and phone sizes), open generated memory cards, make edits, save, and check the downloaded file with a separate checker written independently of the app. They also check that bad files are refused, that code hidden in save names never runs, and that the page never contacts other websites.
+
+They run automatically on GitHub after every push (see the **Actions** tab). To run them yourself, install [Node.js](https://nodejs.org), then in this folder:
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+The site itself has no build step; `package.json` is only for the tests.
 
 ## Credits
 

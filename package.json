@@ -1,0 +1,12 @@
+{
+  "name": "ps1-memory-card-manager",
+  "private": true,
+  "description": "PS1 memory card manager. The site itself needs no build step; this file is only for the automated tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
