@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PS1 Memory Card Manager: Copy, Delete &amp; Undelete PlayStation Saves Online</title>
+<meta name="description" content="Free PS1 memory card manager that runs in your browser. Open two PlayStation memory cards side by side, copy saves between them, undelete deleted saves, and import or export single saves. Works with .mcr, .mcd, .gme, .vmp, .mcs and .psv files.">
+<link rel="canonical" href="https://shualyons.github.io/ps1-memory-card-manager/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="shualyons">
+<meta name="theme-color" content="#454ab0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PS1 Memory Card Manager">
+<meta property="og:title" content="PS1 Memory Card Manager">
+<meta property="og:description" content="Open two PlayStation memory cards side by side, copy saves between them and bring back deleted saves, right in your browser. Free, and nothing is uploaded.">
+<meta property="og:url" content="https://shualyons.github.io/ps1-memory-card-manager/">
+<meta property="og:image" content="https://shualyons.github.io/ps1-memory-card-manager/screenshots/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Two PS1 memory cards side by side with their save icons, and paint-splat Copy, Copy All, Delete, Export and Undo buttons between them">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PS1 Memory Card Manager">
+<meta name="twitter:description" content="Copy, delete and undelete PlayStation saves in your browser. Free, and nothing is uploaded.">
+<meta name="twitter:image" content="https://shualyons.github.io/ps1-memory-card-manager/screenshots/social.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PS1 Memory Card Manager",
+  "url": "https://shualyons.github.io/ps1-memory-card-manager/",
+  "description": "A browser-based memory card manager for the PlayStation. Open two memory card files side by side, copy saves between them, undelete deleted saves, and import or export single saves. Your files never leave your computer.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://shualyons.github.io/ps1-memory-card-manager/screenshots/manager.jpg",
+  "featureList": ["Open two memory cards side by side", "Copy one save or every save to the other card", "Undelete saves the PS1 deleted", "Import and export single saves (.mcs, .psv, .mcb)", "Animated save icons", "Undo for every change"],
+  "author": { "@type": "Person", "name": "shualyons", "url": "https://github.com/shualyons" },
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/shualyons/ps1-memory-card-manager"
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <noscript><p>The memory card manager needs JavaScript. Turn it on for this page and reload.</p></noscript>
+  <main class="ps" id="ps">
+    <h1 class="title-box">MEMORY CARD<span class="sr"> manager</span></h1>
+
+    <button class="splat card-label" id="label-0" data-side="0" data-seed="3" type="button" aria-pressed="true" aria-label="Card 1"><span class="lbl">CARD<span class="n">1</span></span></button>
+    <button class="splat card-label" id="label-1" data-side="1" data-seed="8" type="button" aria-pressed="false" aria-label="Card 2"><span class="lbl">CARD<span class="n">2</span></span></button>
+
+    <div class="info" id="info-0" data-side="0"></div>
+    <div class="info" id="info-1" data-side="1"></div>
+
+    <div class="gw" id="gw-0" data-side="0"><div class="cells" id="slots-0"></div><div class="insert" id="insert-0"></div></div>
+    <div class="gw" id="gw-1" data-side="1"><div class="cells" id="slots-1"></div><div class="insert" id="insert-1"></div></div>
+
+    <div class="btns" id="btns">
+      <button class="splat act" id="b-copy" data-seed="13" type="button"></button>
+      <button class="splat act" id="b-all" data-seed="21" type="button"></button>
+      <button class="splat act" id="b-del" data-seed="34" type="button"></button>
+      <button class="splat act" id="b-export" data-seed="55" type="button"><span class="lbl">EXPORT</span></button>
+      <button class="splat act" id="b-undo" data-seed="89" type="button"><span class="lbl">UNDO</span></button>
+    </div>
+
+    <section class="bar" id="bar" aria-label="Selected block">
+      <span class="ball tl" aria-hidden="true"></span><span class="ball tr" aria-hidden="true"></span>
+      <span class="ball bl" aria-hidden="true"></span><span class="ball br" aria-hidden="true"></span>
+      <div id="bar-body"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="bx gh" href="https://github.com/shualyons/ps1-memory-card-manager" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>View on GitHub</span><span class="sr"> (opens in a new tab)</span></a>
+    <p id="more-tools"></p>
+    <p>Made by <a href="https://github.com/shualyons" target="_blank" rel="noopener noreferrer">shualyons</a>. Memory card format details from the psx-spx documentation. A fan-made tool, not affiliated with Sony.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button class="toast-undo" id="toast-undo" type="button" hidden>Undo</button></div>
+<div class="drop-hint" id="drop-hint" hidden>Drop on CARD1 or CARD2: card files open there, saves are imported into it</div>
+<dialog class="dlg" id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title"></h2>
+  <div id="dlg-body"></div>
+  <div class="dlg-btns"><button class="bx" id="dlg-no" type="button"></button><button class="bx lit" id="dlg-yes" type="button"></button></div>
+</dialog>
+<input type="file" id="open-file" hidden>
+<input type="file" id="import-file" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>

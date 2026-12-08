@@ -1,0 +1,19 @@
+# Memory card and save files: keep your own saves private
+*.mcr
+*.mcd
+*.mc
+*.srm
+*.gme
+*.vmp
+*.bin
+*.mcs
+*.psv
+*.mcb
+*.mcx
+*.pda
+*.psx
+*.bak
+
+# System clutter
+.DS_Store
+Thumbs.db
